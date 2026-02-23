@@ -1,0 +1,189 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Complete as Ações para Desbloquear</title>
+
+<style>
+body{
+    background:linear-gradient(135deg,#0f0f0f,#1a1a1a);
+    font-family:Arial, sans-serif;
+    display:flex;
+    justify-content:center;
+    align-items:center;
+    height:100vh;
+    color:white;
+    margin:0;
+}
+
+.card{
+    background:#181818;
+    width:90%;
+    max-width:420px;
+    padding:25px;
+    border-radius:18px;
+    box-shadow:0 0 25px rgba(0,255,120,0.2);
+    text-align:center;
+}
+
+button{
+    width:100%;
+    padding:14px;
+    margin:7px 0;
+    border:none;
+    border-radius:12px;
+    font-weight:bold;
+    cursor:pointer;
+    transition:0.3s;
+}
+
+.red{ background:#ff0000; color:white; }
+.red:hover{ background:#cc0000; }
+
+.gray{
+    background:#2a2a2a;
+    color:#888;
+    cursor:not-allowed;
+}
+
+.progress-text{
+    margin-top:15px;
+    font-size:13px;
+    color:#bbb;
+}
+
+.progress{
+    height:6px;
+    background:#333;
+    border-radius:10px;
+    margin-top:6px;
+    overflow:hidden;
+}
+
+.bar{
+    height:100%;
+    width:0%;
+    background:#00ff88;
+    transition:0.4s;
+}
+
+#timer{
+    margin-top:15px;
+    font-size:16px;
+    color:#00ff88;
+    font-weight:bold;
+}
+</style>
+</head>
+
+<body>
+
+<div class="card">
+    <h2>Complete as ações para desbloquear os paiéis free fire</h2>
+
+    <div id="tasks"></div>
+
+    <div class="progress-text" id="status">Progresso 0/11</div>
+    <div class="progress">
+        <div class="bar" id="bar"></div>
+    </div>
+
+    <div id="timer"></div>
+</div>
+
+<script>
+let links = [
+"https://www.youtube.com/@YlxGhost",
+"https://youtube.com/shorts/fDcFMRPs4Ag",
+"https://youtube.com/shorts/DgCIgOaC-kU",
+"https://youtube.com/shorts/8qmoILjy6y4",
+"https://youtube.com/shorts/cl1z2wPG4Io",
+"https://youtube.com/shorts/QCuIqvsHVts",
+"https://youtube.com/shorts/n08A22fTltw",
+"https://youtube.com/shorts/3yg2s8oerbI",
+"https://tiktok.com/@ythxghost",
+"https://vt.tiktok.com/ZSmx9LhkA/",
+"https://vt.tiktok.com/ZSmx9MKmk/"
+];
+
+let total = links.length;
+let done = 0;
+let tasksDiv = document.getElementById("tasks");
+
+// Recupera progresso salvo
+let salvo = JSON.parse(localStorage.getItem('progresso')) || [];
+
+links.forEach((link, index)=>{
+    let btn = document.createElement("button");
+    btn.className = "red";
+
+    if(index === 0){
+        btn.innerText = "🔔 Seguir no YouTube";
+    } else if(index === 8){
+        btn.innerText = "🎵 Seguir no TikTok";
+    } else if(index > 8){
+        btn.innerText = "💬 Comentar no Vídeo TikTok " + (index-8);
+    } else{
+        btn.innerText = "💬 Comentar no Short " + index;
+    }
+
+    // Se já estava salvo
+    if(salvo.includes(index)){
+        btn.disabled = true;
+        btn.className = "gray";
+        done++;
+    }
+
+    btn.onclick = function(){
+        window.open(link,"_blank");
+        botaoClicado(index, btn);
+    };
+
+    tasksDiv.appendChild(btn);
+});
+
+function botaoClicado(index, botao){
+    if(!botao.disabled){
+        botao.disabled = true;
+        botao.className = "gray";
+        done++;
+        salvo.push(index);
+        localStorage.setItem('progresso', JSON.stringify(salvo));
+        atualizar();
+    }
+}
+
+function atualizar(){
+    document.getElementById("status").innerText =
+        "Progresso " + done + "/" + total;
+
+    document.getElementById("bar").style.width =
+        (done/total)*100 + "%";
+
+    if(done === total){
+        iniciarContador();
+    }
+}
+
+function iniciarContador(){
+    let tempo = 20;
+    let timerDiv = document.getElementById("timer");
+    timerDiv.innerText = "Redirecionando em " + tempo + " segundos...";
+
+    let intervalo = setInterval(()=>{
+        tempo--;
+        timerDiv.innerText = "Redirecionando em " + tempo + " segundos...";
+
+        if(tempo <= 0){
+            clearInterval(intervalo);
+            // Limpa progresso para próxima vez
+            localStorage.removeItem('progresso');
+            window.location.href = "https://www.mediafire.com/file/vuexfljvqpd3f7m/Delta-2.707.734-2_%255B100%2525_ANTI-BAN%255D_By_PedrinTravasOFC.apk/file?dkey=w27f50dtcuw&r=1871";
+        }
+    },1000);
+}
+</script>
+
+</body>
+</html>
